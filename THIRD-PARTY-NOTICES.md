@@ -2,6 +2,8 @@
 
 This file records the third-party binaries bundled with Super Downloads and what was verified about the build and license of each one.
 
+From version 1.5.11, the app includes this file and the license texts for FFmpeg and the libraries linked into its Apple Silicon build, in `Super Downloads.app/Contents/Resources/licenses/`.
+
 This document is a **factual record of current posture**, not a legal opinion. Where evidence was incomplete, that is stated explicitly rather than assumed.
 
 ---
@@ -53,8 +55,10 @@ Upstream project: https://ffmpeg.org/ffprobe.html
 **What it is:** A command-line media downloader/extractor; the core engine behind the app's download functionality.
 Upstream project: https://github.com/yt-dlp/yt-dlp
 
-**Verified build identity:** both 1.5.10 downloads contain the same universal build (Apple Silicon and Intel) of yt-dlp `2026.10.26` (checked with `--version` on 2026-11-30). The app then updates yt-dlp by itself, so an installed copy can be newer.
+**Verified build identity:** both 1.5.11 downloads contain the same universal build (Apple Silicon and Intel) of yt-dlp `2026.12.06` (checked with `--version` on 2026-12-10). The app then updates yt-dlp by itself, so an installed copy can be newer.
 
-**License identity:** yt-dlp is distributed by its upstream project under **The Unlicense** (public-domain equivalent). This is stated per the upstream project's own LICENSE file pointer below — no license text was extracted from the vendored binary itself, and none is pasted here.
+**License identity:** yt-dlp itself is under **The Unlicense**. The app includes its standalone macOS build, which also contains other software under other licenses. Examples: Python (PSF-2.0), OpenSSL 3 (Apache-2.0), curl-impersonate and curl_cffi (MIT), PyCryptodome (public domain and BSD-2-Clause), certifi (MPL-2.0) and **mutagen (GPL-2.0-or-later)**.
+
+The yt-dlp project's full list, with every license text, is inside the app: `Super Downloads.app/Contents/Resources/yt-dlp-engine/_internal/THIRD_PARTY_LICENSES.txt`. That list covers its builds for every system, so some entries are not in the Mac build. For example, GNU Readline is listed, but the Mac build uses the libedit that comes with macOS. According to the yt-dlp project, the source code of these components is available from the original projects, or from maintainers@yt-dlp.org if it cannot be obtained there.
 
 **Canonical upstream pointer:** https://github.com/yt-dlp/yt-dlp/blob/master/LICENSE
